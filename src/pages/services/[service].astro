@@ -1,0 +1,110 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import { site } from "../../config/site";
+
+export async function getStaticPaths() {
+  const services = (await getCollection("services")).filter(
+    (entry) => entry.data.approval.approved && !entry.data.approval.draft,
+  );
+
+  return services.map((entry) => ({
+    params: { service: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const serviceUrl = new URL(`/services/${entry.id}/`, site.url).href;
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: entry.data.title,
+  description: entry.data.summary,
+  url: serviceUrl,
+  provider: {
+    "@type": "Organization",
+    name: site.name,
+    url: site.url,
+  },
+  areaServed: "India",
+};
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: entry.data.faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={entry.data.seo.title}
+  description={entry.data.seo.description}
+  canonicalPath={`/services/${entry.id}/`}
+  schema={[serviceSchema, faqSchema]}
+>
+  <PageHero
+    eyebrow="Antricore service"
+    title={entry.data.title}
+    description={entry.data.summary}
+  />
+
+  <section class="service-detail container">
+    <div class="service-detail-main">
+      <div class="service-prose">
+        <Content />
+      </div>
+      <div class="service-outcome">
+        <span>Intended outcome</span>
+        <p>{entry.data.outcome}</p>
+      </div>
+    </div>
+
+    <div class="service-detail-grid">
+      <section aria-labelledby="ideal-for-title">
+        <h2 id="ideal-for-title">A good fit for</h2>
+        <ul>
+          {entry.data.idealFor.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+      <section aria-labelledby="deliverables-title">
+        <h2 id="deliverables-title">Typical delivery areas</h2>
+        <ul>
+          {entry.data.deliverables.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+    </div>
+
+    <section class="service-faq" aria-labelledby="service-faq-title">
+      <div class="kicker">Common questions</div>
+      <h2 id="service-faq-title">Before an engagement begins</h2>
+      <div class="faq-list">
+        {
+          entry.data.faqs.map((faq) => (
+            <details>
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="service-cta" aria-labelledby="service-cta-title">
+      <div>
+        <div class="kicker">Discuss the requirement</div>
+        <h2 id="service-cta-title">Start with the business challenge.</h2>
+        <p>Share the current situation, desired outcome, timing, and any known constraints.</p>
+      </div>
+      <a class="btn" href="/contact/">Request a Project Consultation</a>
+    </section>
+  </section>
+</BaseLayout>

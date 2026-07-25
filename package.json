@@ -1,0 +1,28 @@
+{
+  "name": "antricore-professional-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/run-astro.mjs dev",
+    "start": "node scripts/run-astro.mjs dev",
+    "build": "node scripts/run-astro.mjs build && node scripts/generate-sitemap.mjs",
+    "preview": "node scripts/run-astro.mjs preview",
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "generate:social": "node scripts/generate-social-card.mjs",
+    "validate:source": "node scripts/validate-source.mjs",
+    "validate:a11y": "node scripts/a11y-contract.mjs",
+    "validate:privacy": "node scripts/privacy-contract.mjs",
+    "validate:seo": "node scripts/seo-contract.mjs",
+    "validate:performance": "node scripts/performance-budget.mjs",
+    "validate:release": "node scripts/release-contract.mjs",
+    "test:server": "node --test tests/*.test.mjs",
+    "quality": "npm run validate:source && npm run validate:a11y && npm run validate:privacy && npm run test:server && npm run build && npm run validate:seo && npm run validate:performance && npm run validate:release"
+  },
+  "dependencies": {
+    "astro": "^5.12.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

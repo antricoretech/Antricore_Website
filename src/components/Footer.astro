@@ -1,0 +1,27 @@
+---
+import { site } from "../config/site";
+---
+
+<footer class="footer container">
+  <a class="brand" href="/" aria-label="Antricore home">
+    <img
+      class="brand-mark"
+      src="/assets/antricore-logo.webp"
+      width="48"
+      height="48"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="brand-copy">
+      <strong>ANTRICORE</strong>
+      <small>TECH VENTURES PVT. LTD.</small>
+    </span>
+  </a>
+  <p>From business requirements to reliable digital solutions.</p>
+  <div>
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+    <a href={site.url}>antricore.in</a>
+    <span>© <span data-current-year>{new Date().getFullYear()}</span> {site.legalName}</span>
+  </div>
+</footer>

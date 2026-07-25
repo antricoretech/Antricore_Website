@@ -1,0 +1,12 @@
+node_modules/
+.npm-cache/
+dist/
+.astro/
+.claude/
+.codex/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db

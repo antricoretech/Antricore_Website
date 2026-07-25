@@ -1,0 +1,97 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { site } from "../config/site";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title = site.name,
+  description = site.description,
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+  schema = [],
+} = Astro.props;
+const canonical = new URL(canonicalPath, site.url);
+const pageTitle = title === site.name ? title : `${title} | ${site.name}`;
+const socialImage = new URL("/assets/antricore-social-card.jpg", site.url);
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  legalName: site.legalName,
+  url: site.url,
+  logo: new URL("/assets/antricore-logo.webp", site.url).href,
+  email: site.email,
+  telephone: site.phoneDisplay,
+};
+const pageSchemas = Array.isArray(schema) ? schema : [schema];
+const schemas = [organizationSchema, ...pageSchemas];
+const serializeSchema = (value: Record<string, unknown>) =>
+  JSON.stringify(value).replaceAll("<", "\\u003c");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#07080d" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <title>{pageTitle}</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/assets/antricore-favicon-64.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&family=Manrope:wght@600..800&display=swap"
+      rel="stylesheet"
+    />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Antricore Tech Ventures — from business requirements to reliable digital solutions"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta
+      name="twitter:image:alt"
+      content="Antricore Tech Ventures — from business requirements to reliable digital solutions"
+    />
+    {
+      schemas.map((schemaValue) => (
+        <script type="application/ld+json" set:html={serializeSchema(schemaValue)} />
+      ))
+    }
+  </head>
+  <body data-page-type={Astro.url.pathname === "/contact/" ? "contact" : "marketing"}>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+    <Header />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline src="/scripts/site.js"></script>
+    <script is:inline src="/scripts/analytics-events.js"></script>
+  </body>
+</html>

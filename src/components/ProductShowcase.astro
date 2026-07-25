@@ -1,0 +1,52 @@
+---
+import ProductIcon from "./ProductIcon.astro";
+import { products } from "../config/products";
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<div class:list={["product-showcase", { "product-showcase-compact": compact }]}>
+  {products.map((product) => (
+    <article class={`product-profile product-profile-${product.theme} reveal`}>
+      <div class="product-profile-copy">
+        <div class="product-profile-meta">
+          <span>{product.eyebrow}</span>
+          <strong>{product.number.padStart(2, "0")}</strong>
+        </div>
+        <img class="product-profile-logo" src={product.logo} width={product.logoWidth} height={product.logoHeight} loading="lazy" decoding="async" alt={`${product.name} logo`} />
+        <h3>{product.headline}</h3>
+        <p>{product.description}</p>
+        <ul class="product-highlights" aria-label={`${product.name} highlights`}>
+          {product.highlights.map((highlight) => <li>{highlight}</li>)}
+        </ul>
+        <div class="product-actions" aria-label={`${product.name} links`}>
+          {product.links.map((link) => (
+            <a class:list={["product-action", { "product-action-primary": link.primary }]} href={link.href} aria-label={`${link.label} — ${product.name}`}>
+              <ProductIcon name={link.kind} />
+              <span>{link.label}</span>
+              {link.primary && <ProductIcon name="arrow" />}
+            </a>
+          ))}
+        </div>
+      </div>
+      <div class="product-preview" aria-hidden="true">
+        <div class="product-preview-glow"></div>
+        <div class="product-browser">
+          <div class="product-browser-bar"><i></i><i></i><i></i><span>web.{product.name.toLowerCase().replaceAll(" ", "")}.in</span></div>
+          <div class="product-browser-body">
+            <div class="product-browser-brand"><img src={product.logo} alt="" width={product.logoWidth} height={product.logoHeight} /></div>
+            <div class="product-ui-line product-ui-line-wide"></div>
+            <div class="product-ui-line"></div>
+            <div class="product-ui-grid"><span></span><span></span><span></span></div>
+            <div class="product-ui-button">Explore {product.name}</div>
+          </div>
+        </div>
+        <span class="product-availability"><i></i> Available on the web</span>
+      </div>
+    </article>
+  ))}
+</div>

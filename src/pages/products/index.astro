@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import ProductShowcase from "../../components/ProductShowcase.astro";
+---
+
+<BaseLayout
+  title="Digital Products"
+  description="Explore digital products and web experiences developed or supported by Antricore Tech Ventures."
+  canonicalPath="/products/"
+>
+  <PageHero
+    kicker="Products and ventures"
+    title="Digital experiences built around real human interaction."
+    description="Explore the product experiences Antricore has developed or supported, with direct access to each verified web application and official channel."
+  />
+  <section class="section products-page" aria-labelledby="products-heading">
+    <div class="container">
+      <h2 class="sr-only" id="products-heading">Antricore product portfolio</h2>
+      <ProductShowcase />
+    </div>
+  </section>
+</BaseLayout>

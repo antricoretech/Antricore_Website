@@ -1,0 +1,214 @@
+---
+const serviceOptions = [
+  "Website or web application",
+  "Custom software or business application",
+  "Mobile application",
+  "AI automation or technology consulting",
+  "Maintenance or ongoing support",
+  "Not sure yet",
+];
+
+const budgetOptions = [
+  "Below ₹75,000",
+  "₹75,000–₹2,00,000",
+  "₹2,00,000–₹5,00,000",
+  "₹5,00,000–₹10,00,000",
+  "₹10,00,000–₹25,00,000",
+  "Above ₹25,00,000",
+  "Not decided",
+];
+
+interface Props {
+  turnstileSiteKey?: string;
+}
+
+const { turnstileSiteKey = "" } = Astro.props;
+---
+
+<form
+  class="enquiry-form"
+  action="/api/enquiry"
+  method="post"
+  novalidate
+  data-enquiry-form
+  aria-describedby="form-intro form-privacy-note"
+>
+  <p id="form-intro" class="form-intro">
+    Required fields are marked <span aria-hidden="true">*</span><span class="sr-only">required</span>.
+    Please do not include passwords, financial data, health information, or other sensitive personal
+    information.
+  </p>
+
+  <div class="form-error-summary" data-error-summary role="alert" tabindex="-1" hidden>
+    <h2>Review the highlighted fields</h2>
+    <ul data-error-list></ul>
+  </div>
+
+  <div class="form-grid">
+    <div class="form-field">
+      <label for="name">Name <span aria-hidden="true">*</span></label>
+      <input id="name" name="name" type="text" autocomplete="name" required maxlength="100" />
+      <p class="field-error" id="name-error" data-error-for="name"></p>
+    </div>
+
+    <div class="form-field">
+      <label for="email">Business email <span aria-hidden="true">*</span></label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        inputmode="email"
+        required
+        maxlength="254"
+      />
+      <p class="field-error" id="email-error" data-error-for="email"></p>
+    </div>
+
+    <div class="form-field">
+      <label for="phone">Phone number</label>
+      <input
+        id="phone"
+        name="phone"
+        type="tel"
+        autocomplete="tel"
+        inputmode="tel"
+        maxlength="30"
+        aria-describedby="phone-hint"
+      />
+      <p class="field-hint" id="phone-hint">Include the country code for international numbers.</p>
+      <p class="field-error" id="phone-error" data-error-for="phone"></p>
+    </div>
+
+    <div class="form-field">
+      <label for="company">Company</label>
+      <input
+        id="company"
+        name="company"
+        type="text"
+        autocomplete="organization"
+        required
+        maxlength="150"
+      />
+      <p class="field-error" id="company-error" data-error-for="company"></p>
+    </div>
+
+    <div class="form-field">
+      <label for="service">Required service <span aria-hidden="true">*</span></label>
+      <select id="service" name="service" required>
+        <option value="">Select a service</option>
+        {serviceOptions.map((option) => <option value={option}>{option}</option>)}
+      </select>
+      <p class="field-error" id="service-error" data-error-for="service"></p>
+    </div>
+
+    <div class="form-field">
+      <label for="budget">Estimated budget <span aria-hidden="true">*</span></label>
+      <select id="budget" name="budget" required>
+        <option value="">Select a budget range</option>
+        {budgetOptions.map((option) => <option value={option}>{option}</option>)}
+      </select>
+      <p class="field-error" id="budget-error" data-error-for="budget"></p>
+    </div>
+
+    <div class="form-field">
+      <label for="timeline">Expected timeline <span aria-hidden="true">*</span></label>
+      <select id="timeline" name="timeline" required>
+        <option value="">Select a timeline</option>
+        <option value="As soon as practical">As soon as practical</option>
+        <option value="Within 1–3 months">Within 1–3 months</option>
+        <option value="Within 3–6 months">Within 3–6 months</option>
+        <option value="More than 6 months">More than 6 months</option>
+        <option value="Still exploring">Still exploring</option>
+      </select>
+      <p class="field-error" id="timeline-error" data-error-for="timeline"></p>
+    </div>
+
+    <fieldset class="form-field contact-preference">
+      <legend>Preferred contact method <span aria-hidden="true">*</span></legend>
+      <label><input id="contact-email" type="radio" name="contactPreference" value="Email" required /> Email</label>
+      <label><input id="contact-phone" type="radio" name="contactPreference" value="Phone" /> Phone</label>
+      <label><input id="contact-whatsapp" type="radio" name="contactPreference" value="WhatsApp" /> WhatsApp</label>
+      <p
+        class="field-error"
+        id="contactPreference-error"
+        data-error-for="contactPreference"
+      ></p>
+    </fieldset>
+
+    <div class="form-field form-field-wide">
+      <label for="summary">Project summary <span aria-hidden="true">*</span></label>
+      <textarea
+        id="summary"
+        name="summary"
+        rows="7"
+        required
+        minlength="40"
+        maxlength="3000"
+        aria-describedby="summary-hint"
+      ></textarea>
+      <p class="field-hint" id="summary-hint">
+        Describe the current challenge, desired outcome, users, and any known constraints.
+      </p>
+      <p class="field-error" id="summary-error" data-error-for="summary"></p>
+    </div>
+  </div>
+
+  <div class="honeypot-field" aria-hidden="true">
+    <label for="additional-name">Additional name</label>
+    <input
+      id="additional-name"
+      name="additionalName"
+      type="text"
+      tabindex="-1"
+      autocomplete="off"
+    />
+  </div>
+  <input name="formStartedAt" type="hidden" value="" data-form-started-at />
+
+  <div class="form-consent">
+    <label>
+      <input id="consent" name="consent" type="checkbox" value="accepted" required />
+      <span>
+        I agree that Antricore may use these details to assess and respond to this enquiry.
+        <span aria-hidden="true">*</span>
+      </span>
+    </label>
+    <p class="field-error" id="consent-error" data-error-for="consent"></p>
+  </div>
+
+  <p id="form-privacy-note" class="form-privacy-note">
+    Enquiry information must be retained only for the approved business-response period. Analytics
+    events never include the values entered in this form.
+  </p>
+
+  {
+    turnstileSiteKey && (
+      <div class="turnstile-field">
+        <div
+          class="cf-turnstile"
+          data-sitekey={turnstileSiteKey}
+          data-response-field-name="turnstileToken"
+        />
+      </div>
+    )
+  }
+
+  <div class="form-actions">
+    <button class="btn" type="submit" data-submit-button>
+      <span data-submit-label>Submit project enquiry</span>
+    </button>
+    <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+  </div>
+</form>
+
+<section class="form-success" data-form-success tabindex="-1" hidden>
+  <div class="kicker">Enquiry received</div>
+  <h2>Thank you for sharing the project.</h2>
+  <p>
+    Antricore will review the information and normally respond within one business day.
+  </p>
+</section>
+
+<script is:inline src="/scripts/enquiry-form.js"></script>
+{turnstileSiteKey && <script is:inline async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>}

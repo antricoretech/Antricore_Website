@@ -1,0 +1,51 @@
+---
+import { navigation, site } from "../config/site";
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="nav-wrap" data-site-header>
+  <nav class="nav container" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="Antricore home">
+      <img
+        class="brand-mark"
+        src="/assets/antricore-logo.webp"
+        width="54"
+        height="54"
+        alt=""
+      />
+      <span class="brand-copy">
+        <strong>ANTRICORE</strong>
+        <small>TECH VENTURES PVT. LTD.</small>
+      </span>
+    </a>
+    <div class="nav-links" id="navLinks" data-nav-links>
+      {
+        navigation.map((item) => (
+          <a href={item.href} data-nav-link>
+            {item.label}
+          </a>
+        ))
+      }
+    </div>
+    <a
+      class="btn btn-sm nav-cta"
+      href="/contact/"
+      aria-current={currentPath === "/contact/" ? "page" : undefined}
+    >
+      {site.primaryCta}
+    </a>
+    <button
+      class="menu"
+      id="menuBtn"
+      data-menu-button
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="navLinks"
+      aria-haspopup="true"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>

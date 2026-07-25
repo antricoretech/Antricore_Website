@@ -1,0 +1,37 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+
+const services = (await getCollection("services"))
+  .filter((entry) => entry.data.approval.approved && !entry.data.approval.draft)
+  .sort((a, b) => a.data.priority - b.data.priority);
+---
+
+<BaseLayout
+  title="Technology Services"
+  description="Explore Antricore's website, custom software, mobile application, and focused AI automation services."
+>
+  <PageHero
+    eyebrow="Technology services"
+    title="Structured delivery for practical digital outcomes."
+    description="Choose the service closest to your current business challenge. Discovery confirms the right scope, delivery path, and responsibilities."
+  />
+  <section class="service-directory container" aria-labelledby="service-directory-title">
+    <h2 id="service-directory-title">Explore our services</h2>
+    <div class="service-directory-grid">
+      {
+        services.map((entry) => (
+          <article class="directory-card">
+            <span>{String(entry.data.priority).padStart(2, "0")}</span>
+            <h3>{entry.data.title}</h3>
+            <p>{entry.data.summary}</p>
+            <a href={`/services/${entry.id}/`}>
+              Explore this service <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
