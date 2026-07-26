@@ -1,17 +1,11 @@
 ---
 import ProductIcon from "./ProductIcon.astro";
 import { products } from "../config/products";
-
-interface Props {
-  compact?: boolean;
-}
-
-const { compact = false } = Astro.props;
 ---
 
-<div class:list={["product-showcase", { "product-showcase-compact": compact }]}>
+<div class="product-showcase">
   {products.map((product) => (
-    <article class={`product-profile product-profile-${product.theme} reveal`}>
+    <article id={product.slug} class={`product-profile product-profile-${product.theme} reveal`}>
       <div class="product-profile-copy">
         <div class="product-profile-meta">
           <span>{product.eyebrow}</span>
@@ -23,29 +17,50 @@ const { compact = false } = Astro.props;
         <ul class="product-highlights" aria-label={`${product.name} highlights`}>
           {product.highlights.map((highlight) => <li>{highlight}</li>)}
         </ul>
-        <div class="product-actions" aria-label={`${product.name} links`}>
-          {product.links.map((link) => (
-            <a class:list={["product-action", { "product-action-primary": link.primary }]} href={link.href} aria-label={`${link.label} — ${product.name}`}>
-              <ProductIcon name={link.kind} />
-              <span>{link.label}</span>
-              {link.primary && <ProductIcon name="arrow" />}
-            </a>
-          ))}
-        </div>
-      </div>
-      <div class="product-preview" aria-hidden="true">
-        <div class="product-preview-glow"></div>
-        <div class="product-browser">
-          <div class="product-browser-bar"><i></i><i></i><i></i><span>web.{product.name.toLowerCase().replaceAll(" ", "")}.in</span></div>
-          <div class="product-browser-body">
-            <div class="product-browser-brand"><img src={product.logo} alt="" width={product.logoWidth} height={product.logoHeight} /></div>
-            <div class="product-ui-line product-ui-line-wide"></div>
-            <div class="product-ui-line"></div>
-            <div class="product-ui-grid"><span></span><span></span><span></span></div>
-            <div class="product-ui-button">Explore {product.name}</div>
+        <div class="product-action-hub">
+          <div class="product-action-heading">
+            <span class="product-action-label">{product.actionHeading}</span>
+            <small>{product.actionPrompt}</small>
+          </div>
+          <div class="product-actions" aria-label={`${product.name} links`}>
+            {product.links.map((link) => (
+              <a class:list={["product-action", `product-action-${link.kind}`, { "product-action-primary": link.primary }]} href={link.href} aria-label={`${link.label} — ${product.name}`}>
+                <span class="product-action-icon"><ProductIcon name={link.kind} /></span>
+                <span class="product-action-copy"><strong>{link.label}</strong><small>{link.detail}</small></span>
+                <ProductIcon name="arrow" />
+              </a>
+            ))}
           </div>
         </div>
-        <span class="product-availability"><i></i> Available on the web</span>
+      </div>
+      <div class="product-preview" aria-label={`${product.name} web application preview`}>
+        <div class="product-preview-glow" aria-hidden="true"></div>
+        <div class="product-browser">
+          <div class="product-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>web.{product.name.toLowerCase().replaceAll(" ", "")}.in</span></div>
+          <div class="product-browser-body">
+            <div class="product-browser-intro">
+              <div class="product-browser-brand"><img src={product.logo} alt="" width={product.logoWidth} height={product.logoHeight} /></div>
+              <span>{product.preview.kicker}</span>
+            </div>
+            <h4>{product.preview.title}</h4>
+            <p>{product.preview.description}</p>
+            <ol class="product-preview-features">
+              {product.preview.features.map((feature, index) => (
+                <li>
+                  <small>0{index + 1}</small>
+                  <strong>{feature.title}</strong>
+                  <span>{feature.detail}</span>
+                </li>
+              ))}
+            </ol>
+            <a class="product-preview-cta" href={product.links.find((link) => link.kind === "safari")?.href}>
+              <ProductIcon name="safari" />
+              Open {product.name}
+              <ProductIcon name="arrow" />
+            </a>
+          </div>
+        </div>
+        <span class="product-availability"><i></i> Web app available</span>
       </div>
     </article>
   ))}

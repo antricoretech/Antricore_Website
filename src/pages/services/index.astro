@@ -2,15 +2,24 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
+import ServiceIcon from "../../components/ServiceIcon.astro";
 
 const services = (await getCollection("services"))
   .filter((entry) => entry.data.approval.approved && !entry.data.approval.draft)
   .sort((a, b) => a.data.priority - b.data.priority);
+const iconFor = (id: string): "ai" | "web" | "mobile" | "software" =>
+  id === "ai-automation"
+    ? "ai"
+    : id === "web-application-development"
+      ? "web"
+      : id === "mobile-app-development"
+        ? "mobile"
+        : "software";
 ---
 
 <BaseLayout
-  title="Technology Services"
-  description="Explore Antricore's website, custom software, mobile application, and focused AI automation services."
+  title="Software Development Services for Indian Businesses"
+  description="Explore custom software, website, web application, mobile app, and AI automation services planned around the needs of growing businesses in India."
 >
   <PageHero
     eyebrow="Technology services"
@@ -23,7 +32,10 @@ const services = (await getCollection("services"))
       {
         services.map((entry) => (
           <article class="directory-card">
-            <span>{String(entry.data.priority).padStart(2, "0")}</span>
+            <div class={`directory-card-icon directory-card-icon-${iconFor(entry.id)}`}>
+              <ServiceIcon name={iconFor(entry.id)} />
+              <span>{String(entry.data.priority).padStart(2, "0")}</span>
+            </div>
             <h3>{entry.data.title}</h3>
             <p>{entry.data.summary}</p>
             <a href={`/services/${entry.id}/`}>

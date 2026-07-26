@@ -17,8 +17,8 @@ faqs:
     answer: "No. Rules, integrations, conventional software, machine learning, or a combination may be more reliable and economical for a particular workflow."
 priority: 4
 seo:
-  title: "AI Automation & Technology Consulting"
-  description: "Identify and implement practical AI assistants, workflow automation, document processing, and technology modernisation opportunities."
+  title: "AI Automation Services for Businesses India"
+  description: "Plan and implement practical AI assistants, document workflows, knowledge retrieval, and business-process automation with clear controls and human review."
 approval:
   draft: false
   approved: true

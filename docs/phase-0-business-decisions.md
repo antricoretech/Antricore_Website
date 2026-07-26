@@ -255,7 +255,7 @@ Additional client evidence available:
 
 ### 6. Product claims
 
-#### PlayNDate
+#### PlaynDate
 
 - Current status: Website live; Android application publicly listed
 - Active users or traction: Public store listing reportedly shows 50+ downloads; independently verify before publication

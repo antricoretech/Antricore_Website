@@ -42,7 +42,7 @@ The upgrade should preserve the design direction while making the site:
 |---|---:|---:|---|
 | Antricore original logo | 528×497 | 81,387 B | Rendered at approximately 54×54 |
 | Antricore favicon | 256×256 | 32,603 B | Also used incorrectly as a large social card |
-| PlayNDate logo | 733×885 | 109,702 B | Tall source rendered in a 190×90 box |
+| PlaynDate logo | 733×885 | 109,702 B | Tall source rendered in a 190×90 box |
 | Quiet Chat logo | 1081×940 | 262,197 B | Largest raster asset; rendered in a 220×100 box |
 | Antricore mark | 130×151 | 10,983 B | Currently unused in the page |
 
@@ -205,7 +205,7 @@ Phase 0 is complete when:
 | Analytics | GA4, Search Console, and Clarity proposed; privacy review pending |
 | Hosting/security | Managed Linux/VPS + Cloudflare proposed; provider and owners pending |
 | Client evidence | Safe qualitative claims identified; permissions and metrics pending |
-| Product evidence | PlayNDate partially evidenced; Quiet Chat ownership unresolved |
+| Product evidence | PlaynDate partially evidenced; Quiet Chat ownership unresolved |
 | Declined work | Policy categories recorded |
 
 Phase 0 may be treated as **conditionally complete for design and architecture planning**. Public claims, product ownership statements, lead-response promises, and production data integrations remain blocked until the outstanding evidence and ownership decisions in `phase-0-business-decisions.md` are resolved.

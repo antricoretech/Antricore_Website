@@ -2,26 +2,56 @@
 import { site } from "../config/site";
 ---
 
-<footer class="footer container">
-  <a class="brand" href="/" aria-label="Antricore home">
-    <img
-      class="brand-mark"
-      src="/assets/antricore-logo.webp"
-      width="48"
-      height="48"
-      alt=""
-      loading="lazy"
-      decoding="async"
-    />
-    <span class="brand-copy">
-      <strong>ANTRICORE</strong>
-      <small>TECH VENTURES PVT. LTD.</small>
-    </span>
-  </a>
-  <p>From business requirements to reliable digital solutions.</p>
-  <div>
-    <a href={`mailto:${site.email}`}>{site.email}</a>
-    <a href={site.url}>antricore.in</a>
-    <span>© <span data-current-year>{new Date().getFullYear()}</span> {site.legalName}</span>
+<footer class="site-footer">
+  <div class="footer container">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="Antricore home">
+        <img
+          class="brand-mark"
+          src="/assets/antricore-logo.webp"
+          width="48"
+          height="48"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="brand-copy">
+          <strong>ANTRICORE</strong>
+          <small>TECH VENTURES PVT. LTD.</small>
+        </span>
+      </a>
+      <p>From business requirements to reliable digital solutions.</p>
+    </div>
+
+    <nav class="footer-pages" aria-label="Footer navigation">
+      <span>Explore</span>
+      <div>
+        <a href="/services/">Services</a>
+        <a href="/#work">Work</a>
+        <a href="/products/">Products</a>
+        <a href="/#process">Process</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </nav>
+
+    <div class="footer-connect">
+      <span>Connect</span>
+      <a class="footer-email" href={`mailto:${site.email}`}>{site.email}</a>
+      <div class="footer-socials">
+        <a href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label="Follow Antricore on Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+          <span>Instagram</span>
+        </a>
+        <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Follow Antricore on LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M7 10v7M7 7v.01M11 17v-4a3 3 0 0 1 6 0v4M11 10v7"></path></svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span data-current-year>{new Date().getFullYear()}</span> {site.legalName}</span>
+      <span>Built for clarity, performance, and growth.</span>
+    </div>
   </div>
 </footer>

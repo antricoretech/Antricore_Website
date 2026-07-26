@@ -17,8 +17,8 @@ faqs:
     answer: "Yes. Complex platforms are commonly divided into discovery, a defined first release, and prioritised follow-on improvements."
 priority: 2
 seo:
-  title: "Custom Software & Business Applications"
-  description: "Turn business requirements into maintainable custom software through structured discovery, architecture, delivery, and long-term support."
+  title: "Custom Software Development Company India"
+  description: "Develop custom business software, workflow platforms, portals, integrations, and reporting systems with structured discovery and reliable engineering."
 approval:
   draft: false
   approved: true

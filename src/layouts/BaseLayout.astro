@@ -20,20 +20,58 @@ const {
   schema = [],
 } = Astro.props;
 const canonical = new URL(canonicalPath, site.url);
-const pageTitle = title === site.name ? title : `${title} | ${site.name}`;
+const pageTitle = title === site.name ? title : `${title} | Antricore`;
 const socialImage = new URL("/assets/antricore-social-card.jpg", site.url);
+const organizationId = new URL("/#organization", site.url).href;
+const websiteId = new URL("/#website", site.url).href;
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": organizationId,
   name: site.name,
   legalName: site.legalName,
   url: site.url,
   logo: new URL("/assets/antricore-logo.webp", site.url).href,
   email: site.email,
   telephone: site.phoneDisplay,
+  sameAs: [site.instagram, site.linkedin],
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    telephone: site.phoneDisplay,
+    email: site.email,
+    areaServed: "IN",
+    availableLanguage: ["English", "Hindi"],
+  },
+};
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": websiteId,
+  name: site.name,
+  alternateName: "Antricore",
+  url: site.url,
+  inLanguage: "en-IN",
+  publisher: { "@id": organizationId },
+};
+const webPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${canonical.href}#webpage`,
+  url: canonical.href,
+  name: pageTitle,
+  description,
+  inLanguage: "en-IN",
+  isPartOf: { "@id": websiteId },
+  about: { "@id": organizationId },
 };
 const pageSchemas = Array.isArray(schema) ? schema : [schema];
-const schemas = [organizationSchema, ...pageSchemas];
+const schemas = [
+  organizationSchema,
+  ...(Astro.url.pathname === "/" ? [websiteSchema] : []),
+  ...(!noindex ? [webPageSchema] : []),
+  ...pageSchemas,
+];
 const serializeSchema = (value: Record<string, unknown>) =>
   JSON.stringify(value).replaceAll("<", "\\u003c");
 ---
@@ -45,7 +83,12 @@ const serializeSchema = (value: Record<string, unknown>) =>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#07080d" />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta
+      name="robots"
+      content={noindex
+        ? "noindex, nofollow"
+        : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}
+    />
     <title>{pageTitle}</title>
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/assets/antricore-favicon-64.png" type="image/png" />
@@ -62,6 +105,7 @@ const serializeSchema = (value: Record<string, unknown>) =>
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:image" content={socialImage} />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta

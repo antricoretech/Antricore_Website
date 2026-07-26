@@ -1,4 +1,6 @@
 ---
+import ContactIcon from "./ContactIcon.astro";
+
 const serviceOptions = [
   "Website or web application",
   "Custom software or business application",
@@ -126,9 +128,23 @@ const { turnstileSiteKey = "" } = Astro.props;
 
     <fieldset class="form-field contact-preference">
       <legend>Preferred contact method <span aria-hidden="true">*</span></legend>
-      <label><input id="contact-email" type="radio" name="contactPreference" value="Email" required /> Email</label>
-      <label><input id="contact-phone" type="radio" name="contactPreference" value="Phone" /> Phone</label>
-      <label><input id="contact-whatsapp" type="radio" name="contactPreference" value="WhatsApp" /> WhatsApp</label>
+      <div class="contact-preference-options">
+        <label>
+          <input id="contact-email" type="radio" name="contactPreference" value="Email" required />
+          <ContactIcon name="email" />
+          <span><strong>Email</strong><small>Detailed response</small></span>
+        </label>
+        <label>
+          <input id="contact-phone" type="radio" name="contactPreference" value="Phone" />
+          <ContactIcon name="phone" />
+          <span><strong>Phone</strong><small>Direct conversation</small></span>
+        </label>
+        <label>
+          <input id="contact-whatsapp" type="radio" name="contactPreference" value="WhatsApp" />
+          <ContactIcon name="whatsapp" />
+          <span><strong>WhatsApp</strong><small>Quick and convenient</small></span>
+        </label>
+      </div>
       <p
         class="field-error"
         id="contactPreference-error"

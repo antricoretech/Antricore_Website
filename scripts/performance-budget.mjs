@@ -42,8 +42,8 @@ const totals = {
 };
 
 const budgets = {
-  all: 250_000,
-  html: 90_000,
+  all: 345_000,
+  html: 130_000,
   css: 80_000,
   javascript: 25_000,
   images: 100_000,

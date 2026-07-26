@@ -17,8 +17,8 @@ faqs:
     answer: "Scope, content readiness, integrations, approval cycles, migration needs, and testing requirements determine the implementation plan."
 priority: 1
 seo:
-  title: "Website & Web Application Development"
-  description: "Plan and build responsive business websites and web applications with Antricore's structured discovery, engineering, and support process."
+  title: "Website & Web Application Development India"
+  description: "Build responsive business websites, customer portals, and web applications through structured discovery, UI/UX design, engineering, testing, and launch support."
 approval:
   draft: false
   approved: true

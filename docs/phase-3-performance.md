@@ -11,7 +11,7 @@ Original raster sources remain in `legacy/assets/`. Active production assets are
 |---|---:|---:|---:|
 | Antricore logo | 81,387 B | 4,854 B | 94.0% |
 | Antricore favicon | 32,603 B | 2,545 B | 92.2% |
-| PlayNDate logo | 109,702 B | 16,292 B | 85.1% |
+| PlaynDate logo | 109,702 B | 16,292 B | 85.1% |
 | Quiet Chat logo | 262,197 B | 22,688 B | 91.3% |
 | **Total** | **485,889 B** | **46,379 B** | **90.5%** |
 
@@ -31,7 +31,7 @@ It:
 - produces appropriately sized WebP variants;
 - generates a compact 64px favicon.
 
-The original PlayNDate source contains a visible pointer artifact. The optimizer does not reconstruct or invent branded pixels, so this remains a source-asset remediation item.
+The original PlaynDate source contains a visible pointer artifact. The optimizer does not reconstruct or invent branded pixels, so this remains a source-asset remediation item.
 
 ## Image delivery
 

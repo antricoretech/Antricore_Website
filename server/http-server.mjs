@@ -5,7 +5,11 @@ import {
   createMemoryRateLimiter,
   handleEnquiry,
 } from "./enquiry-core.mjs";
-import { createTurnstileVerifier, createWebhookDelivery } from "./integrations.mjs";
+import {
+  createResendEmailDelivery,
+  createTurnstileVerifier,
+  createWebhookDelivery,
+} from "./integrations.mjs";
 
 const port = Number(process.env.PORT || 8787);
 const allowedOrigin = process.env.ALLOWED_ORIGIN || "https://antricore.in";
@@ -13,10 +17,16 @@ const trustProxy = process.env.TRUST_PROXY === "true";
 const hashSalt = process.env.CLIENT_HASH_SALT;
 if (!hashSalt) throw new Error("CLIENT_HASH_SALT is required.");
 
-const deliver = createWebhookDelivery({
-  url: process.env.ENQUIRY_WEBHOOK_URL,
-  token: process.env.ENQUIRY_WEBHOOK_TOKEN,
-});
+const deliver = process.env.RESEND_API_KEY
+  ? createResendEmailDelivery({
+      apiKey: process.env.RESEND_API_KEY,
+      from: process.env.RESEND_FROM_EMAIL,
+      to: process.env.ENQUIRY_RECIPIENT_EMAIL || "antricoretech@gmail.com",
+    })
+  : createWebhookDelivery({
+      url: process.env.ENQUIRY_WEBHOOK_URL,
+      token: process.env.ENQUIRY_WEBHOOK_TOKEN,
+    });
 const verifyChallenge = createTurnstileVerifier({ secret: process.env.TURNSTILE_SECRET_KEY });
 const rateLimiter = createMemoryRateLimiter();
 const idempotencyStore = createMemoryIdempotencyStore();

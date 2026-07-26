@@ -43,14 +43,37 @@ const faqSchema = {
     },
   })),
 };
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Services",
+      item: new URL("/services/", site.url).href,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: entry.data.title,
+      item: serviceUrl,
+    },
+  ],
+};
 ---
 
 <BaseLayout
   title={entry.data.seo.title}
   description={entry.data.seo.description}
   canonicalPath={`/services/${entry.id}/`}
-  schema={[serviceSchema, faqSchema]}
+  schema={[serviceSchema, faqSchema, breadcrumbSchema]}
 >
+  <nav class="breadcrumb container" aria-label="Breadcrumb">
+    <a href="/services/">Services</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{entry.data.title}</span>
+  </nav>
   <PageHero
     eyebrow="Antricore service"
     title={entry.data.title}
@@ -104,7 +127,7 @@ const faqSchema = {
         <h2 id="service-cta-title">Start with the business challenge.</h2>
         <p>Share the current situation, desired outcome, timing, and any known constraints.</p>
       </div>
-      <a class="btn" href="/contact/">Request a Project Consultation</a>
+      <a class="btn" href="/contact/">Discuss Your Project</a>
     </section>
   </section>
 </BaseLayout>

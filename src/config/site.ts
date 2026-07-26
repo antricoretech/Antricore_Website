@@ -5,7 +5,9 @@ export const site = {
   email: "info@antricore.in",
   phoneDisplay: "+91 96241 70294",
   phoneHref: "tel:+919624170294",
-  primaryCta: "Request a Project Consultation",
+  instagram: "https://www.instagram.com/antricore/",
+  linkedin: "https://www.linkedin.com/company/antricore/",
+  primaryCta: "Discuss Your Project",
   description:
     "Antricore plans, builds, launches, and supports reliable websites, web applications, and digital products.",
 } as const;

@@ -47,6 +47,9 @@ for (const path of htmlFiles) {
   if (title) {
     if (titles.has(title)) fail(`${file}: duplicate title also used by ${titles.get(title)}`);
     titles.set(title, file);
+    if (!noindex && (title.length < 30 || title.length > 65)) {
+      fail(`${file}: title length ${title.length}; expected 30–65`);
+    }
   }
   if (description.length < 50 || description.length > 160) {
     fail(`${file}: description length ${description.length}; expected 50–160`);
@@ -60,6 +63,14 @@ for (const path of htmlFiles) {
     }
     canonicals.set(canonical, file);
     if (!noindex) indexableCanonicals.push(canonical);
+  }
+  if (
+    !noindex &&
+    !html.includes(
+      'content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"',
+    )
+  ) {
+    fail(`${file}: missing indexable-page robots preview directives`);
   }
 
   for (const required of [
@@ -87,12 +98,21 @@ for (const path of htmlFiles) {
   if (!schemas.some((schema) => schema?.["@type"] === "Organization")) {
     fail(`${file}: Organization JSON-LD is required`);
   }
+  if (file === "index.html" && !schemas.some((schema) => schema?.["@type"] === "WebSite")) {
+    fail(`${file}: WebSite JSON-LD is required`);
+  }
   if (file.startsWith("services/") && file !== "services/index.html") {
     if (!schemas.some((schema) => schema?.["@type"] === "Service")) {
       fail(`${file}: Service JSON-LD is required`);
     }
     if (!schemas.some((schema) => schema?.["@type"] === "FAQPage")) {
       fail(`${file}: FAQPage JSON-LD is required`);
+    }
+    if (!schemas.some((schema) => schema?.["@type"] === "BreadcrumbList")) {
+      fail(`${file}: BreadcrumbList JSON-LD is required`);
+    }
+    if (!html.includes('aria-label="Breadcrumb"')) {
+      fail(`${file}: visible breadcrumb navigation is required`);
     }
   }
 

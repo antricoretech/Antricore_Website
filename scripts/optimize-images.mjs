@@ -16,44 +16,115 @@ const removeNearWhiteBackground = async (input, extract) => {
   return sharp(data, { raw: info }).trim({ threshold: 6 });
 };
 
+const removeConnectedWhiteCanvas = async (input) => {
+  const { data, info } = await sharp(input)
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const { width, height } = info;
+  const pixels = width * height;
+  const exterior = new Uint8Array(pixels);
+  const stack = new Int32Array(pixels);
+  let stackSize = 0;
+
+  const isCanvas = (pixel) => {
+    const offset = pixel * 4;
+    return Math.min(data[offset], data[offset + 1], data[offset + 2]) >= 220;
+  };
+  const enqueue = (pixel) => {
+    if (pixel < 0 || pixel >= pixels || exterior[pixel] || !isCanvas(pixel)) return;
+    exterior[pixel] = 1;
+    stack[stackSize++] = pixel;
+  };
+
+  for (let x = 0; x < width; x += 1) {
+    enqueue(x);
+    enqueue((height - 1) * width + x);
+  }
+  for (let y = 0; y < height; y += 1) {
+    enqueue(y * width);
+    enqueue(y * width + width - 1);
+  }
+
+  while (stackSize > 0) {
+    const pixel = stack[--stackSize];
+    const x = pixel % width;
+    const y = Math.floor(pixel / width);
+    if (x > 0) enqueue(pixel - 1);
+    if (x < width - 1) enqueue(pixel + 1);
+    if (y > 0) enqueue(pixel - width);
+    if (y < height - 1) enqueue(pixel + width);
+  }
+
+  for (let pixel = 0; pixel < pixels; pixel += 1) {
+    if (exterior[pixel]) data[pixel * 4 + 3] = 0;
+  }
+
+  return sharp(data, { raw: info }).trim({ threshold: 6 });
+};
+
 const jobs = [
   {
     input: "legacy/assets/antricore-original-logo.png",
     output: "public/assets/antricore-logo.webp",
-    transform: (image) =>
-      image.trim({ threshold: 8 }).resize(108, 108, {
+    transform: async () =>
+      (await removeNearWhiteBackground("legacy/assets/antricore-original-logo.png")).resize(108, 108, {
         fit: "contain",
         withoutEnlargement: true,
       }),
     format: { quality: 88, alphaQuality: 90 },
   },
   {
-    input: "legacy/assets/playndate-logo.png",
+    input: "legacy/assets/playndate-final-logo.jpg",
     output: "public/assets/playndate-logo.webp",
-    transform: async () =>
-      (
-        await removeNearWhiteBackground("legacy/assets/playndate-logo.png", {
-          left: 0,
-          top: 190,
-          width: 520,
-          height: 500,
-        })
-      ).resize(440, 200, { fit: "inside", withoutEnlargement: true }),
-    format: { quality: 86 },
+    transform: (image) =>
+      image.resize(440, 440, {
+        fit: "contain",
+        background: "#ffffff",
+        withoutEnlargement: true,
+      }),
+    format: { quality: 92 },
   },
   {
     input: "legacy/assets/quietchat-logo.png",
     output: "public/assets/quietchat-logo.webp",
-    transform: async () =>
-      (
-        await removeNearWhiteBackground("legacy/assets/quietchat-logo.png", {
+    transform: (image) =>
+      image
+        .extract({
           left: 100,
           top: 200,
           width: 900,
           height: 650,
         })
-      ).resize(440, 200, { fit: "inside", withoutEnlargement: true }),
-    format: { quality: 86 },
+        .flatten({ background: "#ffffff" })
+        .resize(440, 440, {
+          fit: "contain",
+          background: "#ffffff",
+          withoutEnlargement: true,
+        }),
+    format: { quality: 92 },
+  },
+  {
+    input: "legacy/assets/md-brothers-logo.png",
+    output: "public/assets/md-brothers-logo.webp",
+    transform: (image) =>
+      image.flatten({ background: "#ffffff" }).resize(720, 240, {
+        fit: "contain",
+        background: "#ffffff",
+        withoutEnlargement: true,
+      }),
+    format: { quality: 92 },
+  },
+  {
+    input: "legacy/assets/rasa-chef-vikas-logo.png",
+    output: "public/assets/rasa-chef-vikas-logo.webp",
+    transform: (image) =>
+      image.flatten({ background: "#ffffff" }).resize(520, 520, {
+        fit: "contain",
+        background: "#ffffff",
+        withoutEnlargement: true,
+      }),
+    format: { quality: 92 },
   },
 ];
 
@@ -62,8 +133,8 @@ for (const job of jobs) {
   console.log(`Optimized ${job.output}`);
 }
 
-await sharp("legacy/assets/antricore-original-favicon.png")
-  .resize(64, 64, { fit: "cover" })
+await (await removeNearWhiteBackground("legacy/assets/antricore-original-logo.png"))
+  .resize(64, 64, { fit: "contain", background: "#ffffff" })
   .png({ compressionLevel: 9, palette: true, quality: 90 })
   .toFile("public/assets/antricore-favicon-64.png");
 

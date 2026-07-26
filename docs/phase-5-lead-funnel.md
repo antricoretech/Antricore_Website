@@ -1,14 +1,14 @@
 # Phase 5 — Lead Funnel, Privacy, and Integration Boundaries
 
 Date: 2026-07-26  
-Status: Form and server contracts implemented and tested; live activation intentionally blocked
+Status: Form, server contracts, and email-delivery adapter implemented and tested; production credentials and deployment required
 
 ## Activation-safe behavior
 
-The production build does not expose the online form unless:
+The production build exposes the online form by default. It can be disabled during an incident with:
 
 ```text
-PUBLIC_ENQUIRY_FORM_ENABLED=true
+PUBLIC_ENQUIRY_FORM_ENABLED=false
 ```
 
 The default remains `false`. Direct telephone, WhatsApp, and email options remain available.
@@ -16,7 +16,7 @@ The default remains `false`. Direct telephone, WhatsApp, and email options remai
 Do not enable the form until:
 
 - `/api/enquiry` is deployed behind the same production origin;
-- webhook delivery reaches the approved CRM or workflow;
+- Resend email delivery reaches `antricoretech@gmail.com`, or webhook delivery reaches the approved CRM/workflow;
 - a valid test lead arrives exactly once;
 - the privacy notice and retention period are approved;
 - lead ownership and daily monitoring are operational;
@@ -106,6 +106,7 @@ No analytics provider is loaded. The scripts emit local `antricore:analytics` br
 
 - HTTPS-only webhook delivery with timeout;
 - optional bearer token;
+- Resend email delivery with HTML escaping, plain-text fallback, Reply-To, timeout, and provider idempotency;
 - optional Cloudflare Turnstile server verification.
 
 The webhook can target an approved automation layer that creates/updates HubSpot records and routes notifications. Direct HubSpot credentials are not embedded in the website.
@@ -124,6 +125,9 @@ Server secrets:
 - `CLIENT_HASH_SALT`
 - `ENQUIRY_WEBHOOK_URL`
 - `ENQUIRY_WEBHOOK_TOKEN`
+- `RESEND_API_KEY`
+- `RESEND_FROM_EMAIL`
+- `ENQUIRY_RECIPIENT_EMAIL`
 - `TURNSTILE_SECRET_KEY`
 
 Operational values:

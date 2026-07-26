@@ -17,8 +17,8 @@ faqs:
     answer: "Support can be planned as a separate engagement covering monitoring, issue resolution, platform updates, and prioritised enhancements."
 priority: 3
 seo:
-  title: "Mobile Application Development"
-  description: "Design and develop Android, iOS, and cross-platform mobile products with structured product planning, implementation, and support."
+  title: "Mobile App Development Company India"
+  description: "Design and develop Android, iOS, Flutter, and cross-platform mobile applications with product discovery, UI/UX, API engineering, testing, and launch support."
 approval:
   draft: false
   approved: true
