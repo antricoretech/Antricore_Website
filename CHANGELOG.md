@@ -2,6 +2,8 @@
 
 This file records meaningful website changes. Git remains the source of truth for exact line-by-line history.
 
+Last updated: 2026-07-26 — Created the dated maintenance branch after the validated `v1.1.0` release.
+
 ## [1.1.0] - 2026-07-26
 
 ### Brand and visual identity
