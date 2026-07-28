@@ -5,6 +5,7 @@ import { products } from "../config/products";
 
 <div class="product-showcase">
   {products.map((product) => (
+    <!-- Each product uses three responsive zones: story and devices, benefits, then verified access channels. -->
     <article id={product.slug} class={`product-profile product-profile-${product.theme} reveal`}>
       <div class="product-profile-copy">
         <div class="product-profile-meta">
@@ -12,29 +13,23 @@ import { products } from "../config/products";
           <strong>{product.number.padStart(2, "0")}</strong>
         </div>
         <img class="product-profile-logo" src={product.logo} width={product.logoWidth} height={product.logoHeight} loading="lazy" decoding="async" alt={`${product.name} logo`} />
+        <span class="product-profile-name">{product.name}</span>
         <h3>{product.headline}</h3>
         <p>{product.description}</p>
         <ul class="product-highlights" aria-label={`${product.name} highlights`}>
           {product.highlights.map((highlight) => <li>{highlight}</li>)}
         </ul>
-        <div class="product-action-hub">
-          <div class="product-action-heading">
-            <span class="product-action-label">{product.actionHeading}</span>
-            <small>{product.actionPrompt}</small>
-          </div>
-          <div class="product-actions" aria-label={`${product.name} links`}>
-            {product.links.map((link) => (
-              <a class:list={["product-action", `product-action-${link.kind}`, { "product-action-primary": link.primary }]} href={link.href} aria-label={`${link.label} — ${product.name}`}>
-                <span class="product-action-icon"><ProductIcon name={link.kind} /></span>
-                <span class="product-action-copy"><strong>{link.label}</strong><small>{link.detail}</small></span>
-                <ProductIcon name="arrow" />
-              </a>
-            ))}
-          </div>
+        <div class="product-audience">
+          <span>Designed for</span>
+          <p>{product.audience}</p>
         </div>
       </div>
       <div class="product-preview" aria-label={`${product.name} web application preview`}>
         <div class="product-preview-glow" aria-hidden="true"></div>
+        <div class="product-demo-label product-demo-label-web">
+          <ProductIcon name="safari" />
+          <span>Web application</span>
+        </div>
         <div class="product-browser">
           <div class="product-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>web.{product.name.toLowerCase().replaceAll(" ", "")}.in</span></div>
           <div class="product-browser-body">
@@ -60,7 +55,70 @@ import { products } from "../config/products";
             </a>
           </div>
         </div>
+        <div class={`product-phone product-phone-${product.theme}`}>
+          <div class="product-phone-bar" aria-hidden="true"><i></i></div>
+          {product.mobileScreens ? (
+            <div class="product-phone-screens">
+              {product.mobileScreens.map((screen, index) => (
+                <img
+                  class:list={["product-phone-screen", { "product-phone-screen-active": index === 1 }]}
+                  src={screen.src}
+                  width="526"
+                  height="936"
+                  loading="lazy"
+                  decoding="async"
+                  alt={screen.alt}
+                />
+              ))}
+            </div>
+          ) : (
+            <div class="playndate-mobile-demo">
+              <img src={product.logo} width={product.logoWidth} height={product.logoHeight} alt="" />
+              <span>Your first move</span>
+              <strong>Choose a challenge</strong>
+              <p>Start with something fun.</p>
+              <div><i>♥</i><i>●●●</i><i>✦</i></div>
+              <b>Find your vibe</b>
+            </div>
+          )}
+        </div>
+        <div class="product-demo-label product-demo-label-mobile">
+          <ProductIcon name="android" />
+          <span>{product.mobileScreens ? "Google Play screen" : "Mobile experience"}</span>
+        </div>
         <span class="product-availability"><i></i> Web app available</span>
+      </div>
+      <section class="product-capabilities" aria-labelledby={`${product.slug}-capabilities`}>
+        <div class="product-capabilities-head">
+          <span>Product experience</span>
+          <h4 id={`${product.slug}-capabilities`}>{product.experienceLabel}</h4>
+        </div>
+        <ol>
+          {product.capabilities.map((capability, index) => (
+            <li>
+              <small>0{index + 1}</small>
+              <div>
+                <strong>{capability.title}</strong>
+                <p>{capability.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <div class="product-action-hub">
+        <div class="product-action-heading">
+          <span class="product-action-label">{product.actionHeading}</span>
+          <small>{product.actionPrompt}</small>
+        </div>
+        <div class="product-actions" aria-label={`${product.name} links`}>
+          {product.links.map((link) => (
+            <a class:list={["product-action", `product-action-${link.kind}`, { "product-action-primary": link.primary }]} href={link.href} aria-label={`${link.label} — ${product.name}`}>
+              <span class="product-action-icon"><ProductIcon name={link.kind} /></span>
+              <span class="product-action-copy"><strong>{link.label}</strong><small>{link.detail}</small></span>
+              <ProductIcon name="arrow" />
+            </a>
+          ))}
+        </div>
       </div>
     </article>
   ))}

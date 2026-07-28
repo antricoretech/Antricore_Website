@@ -29,6 +29,10 @@ export interface Product {
   logoHeight: number;
   theme: "play" | "quiet";
   highlights: string[];
+  audience: string;
+  experienceLabel: string;
+  capabilities: { title: string; detail: string }[];
+  mobileScreens?: { src: string; alt: string }[];
   actionHeading: string;
   actionPrompt: string;
   preview: {
@@ -48,23 +52,40 @@ export const products: Product[] = [
     eyebrow: "Digital product",
     headline: "Make the first conversation feel more natural.",
     description:
-      "A game-led social experience designed to help people connect through shared activities instead of relying on a cold introduction.",
+      "A game-first social experience for meeting new people through playful interaction—not an endless cycle of profiles and awkward opening lines.",
     logo: "/assets/playndate-logo.webp",
     logoWidth: 440,
     logoHeight: 440,
     theme: "play",
-    highlights: ["Game-led discovery", "Social connection", "Web experience"],
+    highlights: ["No-pressure introductions", "Playful discovery", "Meaningful connection"],
+    audience:
+      "For people who want a more active, natural way to discover compatible connections and start talking.",
+    experienceLabel: "Why people choose PlaynDate",
+    capabilities: [
+      {
+        title: "Start with a game",
+        detail: "A shared activity gives both people an easy, natural first move.",
+      },
+      {
+        title: "Discover the person",
+        detail: "Interaction reveals personality and chemistry beyond a static profile.",
+      },
+      {
+        title: "Connect without pressure",
+        detail: "Move from play to conversation when the interaction feels right.",
+      },
+    ],
     actionHeading: "Choose your PlaynDate experience",
     actionPrompt: "Your next connection can start here",
     preview: {
-      kicker: "A different first move",
-      title: "Connect through play, not pressure.",
+      kicker: "The game-first journey",
+      title: "Challenge. Play. Connect.",
       description:
-        "Start with a shared activity that gives both people something natural to talk about.",
+        "Turn the first interaction into a shared moment instead of searching for the perfect opening line.",
       features: [
-        { title: "Choose", detail: "Pick a game" },
-        { title: "Play", detail: "Break the ice" },
-        { title: "Connect", detail: "Continue naturally" },
+        { title: "Discover", detail: "Find a new connection" },
+        { title: "Challenge", detail: "Break the ice through play" },
+        { title: "Connect", detail: "Keep the conversation going" },
       ],
     },
     links: [
@@ -100,25 +121,53 @@ export const products: Product[] = [
     slug: "quiet-chat",
     name: "Quiet Chat",
     eyebrow: "Product collaboration",
-    headline: "A calmer space for focused conversations.",
+    headline: "A more interactive way to meet, talk and connect.",
     description:
-      "A streamlined messaging experience with a clean interface designed to keep attention on the conversation.",
+      "A live chat and video communication experience for meeting new people, building friendships and enjoying real-time social interaction.",
     logo: "/assets/quietchat-logo.webp",
     logoWidth: 440,
     logoHeight: 440,
     theme: "quiet",
-    highlights: ["Focused messaging", "Clean interface", "Web experience"],
+    highlights: ["Live video", "Random matching", "Interactive messaging"],
+    audience:
+      "For people looking for spontaneous conversation, new friendships and engaging social experiences in one place.",
+    experienceLabel: "What you can experience",
+    capabilities: [
+      {
+        title: "Meet people live",
+        detail: "Use live video to make online introductions feel immediate and human.",
+      },
+      {
+        title: "Discover new conversations",
+        detail: "Random matching makes it simple to meet someone new.",
+      },
+      {
+        title: "Go beyond text",
+        detail: "Interactive messaging and virtual gifting make conversations more expressive.",
+      },
+    ],
+    // Optimized copies of screenshots published on the official Quiet Chat Google Play listing.
+    mobileScreens: [
+      {
+        src: "/assets/quietchat-google-play-01.webp",
+        alt: "Quiet Chat mobile app welcome screen",
+      },
+      {
+        src: "/assets/quietchat-google-play-02.webp",
+        alt: "Quiet Chat mobile app discovery screen with audio, video, and live options",
+      },
+    ],
     actionHeading: "Choose your Quiet Chat experience",
     actionPrompt: "Continue the conversation your way",
     preview: {
-      kicker: "Conversation without clutter",
-      title: "Keep the focus on the message.",
+      kicker: "Real-time social connection",
+      title: "Meet. Talk. Share the moment.",
       description:
-        "A clean communication experience designed around straightforward, purposeful conversation.",
+        "Choose the kind of interaction that feels right and move naturally between discovery and conversation.",
       features: [
-        { title: "Open", detail: "Start simply" },
-        { title: "Message", detail: "Stay focused" },
-        { title: "Continue", detail: "Keep talking" },
+        { title: "Discover", detail: "Find someone new" },
+        { title: "Connect", detail: "Chat or meet on video" },
+        { title: "Engage", detail: "React, share and keep talking" },
       ],
     },
     links: [

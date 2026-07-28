@@ -2,7 +2,23 @@
 
 This file records meaningful website changes. Git remains the source of truth for exact line-by-line history.
 
-Last updated: 2026-07-26 — Created the dated maintenance branch after the validated `v1.1.0` release.
+Last updated: 2026-07-28 — Completed the Instagram, product experience, application-preview, and responsive-layout updates.
+
+## Unreleased
+
+### Homepage and social visibility
+
+- Added a responsive “Inside Antricore” Instagram section with accessible links to the verified `@antricore` profile.
+- Avoided third-party feed scripts and exposed access tokens so the homepage retains its privacy and performance safeguards.
+
+### Product portfolio
+
+- Reworked the PlaynDate story around game-first discovery, natural introductions, and low-pressure connection.
+- Reworked Quiet Chat around its live video, random matching, interactive messaging, and social experience.
+- Added audience guidance, benefit-led experience steps, clearer user journeys, and stronger product-page metadata.
+- Added coordinated browser and mobile-app demonstrations, including official Quiet Chat Google Play screenshots.
+- Rebalanced product cards into story, device-demo, and full-width access zones to eliminate unused column space.
+- Expanded each product experience into a full-width three-benefit row so both card columns remain visually occupied.
 
 ## [1.1.0] - 2026-07-26
 

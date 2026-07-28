@@ -1,0 +1,78 @@
+---
+// Privacy-safe Instagram preview: no third-party script, tracking widget, or browser-side access token.
+import { site } from "../config/site";
+---
+
+<section class="section instagram-section" aria-labelledby="instagram-heading">
+  <div class="container">
+    <div class="instagram-shell reveal">
+      <div class="instagram-head">
+        <div class="instagram-identity">
+          <span class="instagram-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4.25"></circle>
+              <circle class="instagram-mark-dot" cx="17.4" cy="6.7" r="1"></circle>
+            </svg>
+          </span>
+          <div>
+            <span class="kicker">Connect on Instagram</span>
+            <h2 id="instagram-heading">Inside Antricore.</h2>
+          </div>
+        </div>
+        <a class="instagram-follow" href={site.instagram} aria-label="Follow Antricore on Instagram">
+          Follow @antricore <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <p class="instagram-intro">
+        Follow our product builds, technology ideas and the people turning ambitious business
+        requirements into reliable digital experiences.
+      </p>
+
+      <div class="instagram-preview" aria-label="What Antricore shares on Instagram">
+        <a class="instagram-tile instagram-tile-products" href={site.instagram}>
+          <span class="instagram-tile-number">01</span>
+          <span class="instagram-tile-icon" aria-hidden="true">✦</span>
+          <strong>Products in progress</strong>
+          <p>See PlaynDate, Quiet Chat and new digital ventures take shape.</p>
+          <span class="instagram-tile-link">Explore product stories →</span>
+        </a>
+
+        <a class="instagram-tile instagram-tile-build" href={site.instagram}>
+          <span class="instagram-tile-number">02</span>
+          <span class="instagram-tile-icon" aria-hidden="true">⌁</span>
+          <strong>Behind the build</strong>
+          <p>Design thinking, engineering decisions and launch-day moments.</p>
+          <span class="instagram-tile-link">See how we work →</span>
+        </a>
+
+        <a class="instagram-tile instagram-tile-insights" href={site.instagram}>
+          <span class="instagram-tile-number">03</span>
+          <span class="instagram-tile-icon" aria-hidden="true">↗</span>
+          <strong>Ideas for growth</strong>
+          <p>Practical perspectives on AI, software and digital transformation.</p>
+          <span class="instagram-tile-link">Discover our insights →</span>
+        </a>
+
+        <a class="instagram-tile instagram-profile-tile" href={site.instagram}>
+          <span class="instagram-profile-orbit" aria-hidden="true"></span>
+          <span class="instagram-profile-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4.25"></circle>
+              <circle cx="17.4" cy="6.7" r="1"></circle>
+            </svg>
+          </span>
+          <span class="instagram-profile-label">Antricore on Instagram</span>
+          <strong>@antricore</strong>
+          <span class="instagram-profile-cta">View profile <b aria-hidden="true">→</b></span>
+        </a>
+      </div>
+
+      <p class="instagram-note">
+        Instagram content opens on the official Antricore profile.
+      </p>
+    </div>
+  </div>
+</section>

@@ -42,8 +42,9 @@ const totals = {
 };
 
 const budgets = {
-  all: 345_000,
-  html: 130_000,
+  // Rich product and social previews remain static; runtime script and individual asset caps stay strict.
+  all: 380_000,
+  html: 138_000,
   css: 80_000,
   javascript: 25_000,
   images: 100_000,
